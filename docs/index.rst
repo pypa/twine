@@ -78,7 +78,9 @@ Using Twine
 
       twine upload -r testpypi dist/*
 
-   Twine will prompt for your username and password.
+   Create an API token in your `Test PyPI account settings`_ before uploading.
+   When Twine prompts for an API token, paste the full value including the
+   ``pypi-`` prefix.
 
 3. Upload to `PyPI`_:
 
@@ -86,14 +88,18 @@ Using Twine
 
       twine upload dist/*
 
-4. Done!
+   Create a separate token in your `PyPI account settings`_ and use it when
+   prompted. PyPI and Test PyPI have separate accounts and tokens.
+
+For uploads from a supported CI platform, configure `Trusted Publishing`_
+to publish without managing a long-lived API token.
 
 .. _entering-credentials:
 
 .. note::
 
    Like many other command line tools, Twine does not show any characters when
-   you enter your password.
+   you enter your API token or password.
 
    If you're using Windows and trying to paste your username, password, or
    token in the Command Prompt or PowerShell, ``Ctrl-V`` and ``Shift+Insert``
@@ -215,6 +221,9 @@ See `Twine issue #338`_ for discussion and background.
 .. _`publishing`: https://packaging.python.org/tutorials/packaging-projects/
 .. _`PyPI`: https://pypi.org
 .. _`Test PyPI`: https://packaging.python.org/guides/using-testpypi/
+.. _`Test PyPI account settings`: https://test.pypi.org/manage/account/
+.. _`PyPI account settings`: https://pypi.org/manage/account/
+.. _`Trusted Publishing`: https://docs.pypi.org/trusted-publishers/
 .. _`pypirc`: https://packaging.python.org/specifications/pypirc/
 .. _`Python Packaging User Guide`:
    https://packaging.python.org/tutorials/packaging-projects/
