@@ -73,7 +73,7 @@ def _parse_config(path: str) -> configparser.RawConfigParser:
     logger.info("Using configuration from %s", path)
     try:
         parser = _parse_file(path)
-    except UnicodeDecodeError:
+    except (UnicodeDecodeError, configparser.MissingSectionHeaderError):
         logger.info(
             "Configuration file not readable with default locale encoding, trying UTF-8"
         )
@@ -81,7 +81,7 @@ def _parse_config(path: str) -> configparser.RawConfigParser:
         return parser
 
     try:
-        parser = _parse_file(path, encoding="utf-8")
+        parser = _parse_file(path, encoding="utf-8-sig")
     except UnicodeDecodeError as ude:
         raise exceptions.UnableToReadConfigurationFile(
             f"Unable to read configuration file: {path}"
