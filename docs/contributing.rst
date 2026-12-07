@@ -216,6 +216,28 @@ For more details, refer to the source documentation (currently a
 
    internal/twine
 
+Downstream use of Twine internals
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Before changing ``twine.cli.dispatch``, check the release tools that call it
+directly. For example, `zest.releaser`_ passes a tuple of command-line
+arguments assembled from the repository and distribution filenames.
+The `oscrypto release script`_ passes a list containing the upload command
+and a distribution filename pattern. Both run Twine in the caller's Python
+process, so changes to the function signature or its handling of arguments
+can affect them even if the command-line interface stays the same.
+
+Older versions of `Bork`_ also imported ``dispatch``, and an earlier
+version of `Hatch`_ imported ``DEFAULT_REPOSITORY`` and
+``TEST_REPOSITORY`` from ``twine.utils``. These examples document
+downstream dependencies on internal interfaces. For new integrations, the
+supported command-line entry point is ``python -m twine``.
+
+.. _`zest.releaser`: https://github.com/zestsoftware/zest.releaser/blob/6626c474be23073192a7b8718db9f4dd22b9540e/zest/releaser/release.py
+.. _`oscrypto release script`: https://github.com/wbond/oscrypto/blob/76bfdcb7285d856c44f8d0fbafe0ecca1c6d2f8b/dev/release.py
+.. _`Bork`: https://github.com/duckinator/bork/blob/a1b8a5cc09aba9ce8e48c6644583d3e5bbd2d7ec/bork/pypi.py
+.. _`Hatch`: https://github.com/pypa/hatch/blob/666fc1a1b383cf9c882720bbb90a5cdf4d7b8110/hatch/commands/release.py
+
 Where Twine gets configuration and credentials
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
