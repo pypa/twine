@@ -1,0 +1,5 @@
+Add a ``nocov`` tox environment for running tests without coverage.
+
+This makes it possible to run a subset of the test suite, for example
+``tox -e nocov -- -k <test>``, without the coverage report failing because
+most of the code was not exercised.

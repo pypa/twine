@@ -112,6 +112,14 @@ To pass options to ``pytest``, e.g. the name of a test, run:
 
    tox -e py -- tests/test_upload.py::test_exception_for_http_status
 
+When running only a subset of the tests, coverage enforcement would fail even
+though the selected tests pass. To run the tests without coverage, use the
+``nocov`` environment:
+
+.. code-block:: bash
+
+   tox -e nocov -- -k Metadata-Version
+
 Twine is continuously tested against supported versions of Python using
 `GitHub Actions`_. To run the tests against a specific version, e.g. Python
 3.8, you will need it installed on your machine. Then, run:
