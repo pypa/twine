@@ -28,13 +28,11 @@ __all__: List[str] = []
 
 
 def _group_wheel_files_first(files: List[str]) -> List[str]:
-    if not any(fname for fname in files if fname.endswith(".whl")):
-        # Return early if there's no wheel files
-        return files
-
-    files.sort(key=lambda x: -1 if x.endswith(".whl") else 0)
-
-    return files
+    # Sort by filename so that all distributions of one package (which
+    # share the ``{name}-{version}`` prefix) are uploaded together, with
+    # the wheel before the sdist, instead of uploading every wheel first
+    # and leaving packages half-published if a later upload fails.
+    return sorted(files, key=lambda x: os.path.basename(x))
 
 
 def _find_dists(dists: List[str]) -> List[str]:

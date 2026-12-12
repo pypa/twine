@@ -7,22 +7,21 @@ from twine import commands
 from twine import exceptions
 
 
-def test_ensure_wheel_files_uploaded_first():
+def test_dists_sorted_by_package():
     files = commands._group_wheel_files_first(
-        ["twine/foo.py", "twine/first.whl", "twine/bar.py", "twine/second.whl"]
+        [
+            "dist/foo-0.0.1.tar.gz",
+            "dist/bar-0.0.2.tar.gz",
+            "dist/foo-0.0.1-py3-none-any.whl",
+            "dist/bar-0.0.2-py3-none-any.whl",
+        ]
     )
     expected = [
-        "twine/first.whl",
-        "twine/second.whl",
-        "twine/foo.py",
-        "twine/bar.py",
+        "dist/bar-0.0.2-py3-none-any.whl",
+        "dist/bar-0.0.2.tar.gz",
+        "dist/foo-0.0.1-py3-none-any.whl",
+        "dist/foo-0.0.1.tar.gz",
     ]
-    assert expected == files
-
-
-def test_ensure_if_no_wheel_files():
-    files = commands._group_wheel_files_first(["twine/foo.py", "twine/bar.py"])
-    expected = ["twine/foo.py", "twine/bar.py"]
     assert expected == files
 
 
