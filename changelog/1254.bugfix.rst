@@ -1,0 +1,3 @@
+When uploading multiple packages, distributions are now sorted by filename
+so each package's wheel and sdist are uploaded together, instead of
+uploading all wheels before all sdists.
