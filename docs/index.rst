@@ -152,6 +152,32 @@ on a CI/build server).
 * ``TWINE_NON_INTERACTIVE`` - Do not interactively prompt for username/password
   if the required credentials are missing.
 
+TLS Certificates
+^^^^^^^^^^^^^^^^
+
+Twine verifies the package index's TLS certificate by default. For a private
+index that uses a private certificate authority (CA), specify a trusted CA
+bundle with ``--cert``, ``TWINE_CERT``, or the ``ca_cert`` setting in the
+repository's ``.pypirc`` section.
+
+If the index requires TLS client authentication, use ``--client-cert`` or the
+``client_cert`` setting in ``.pypirc``. The file must contain both the client
+certificate and its private key in PEM format. Keep the private key secure.
+A client certificate does not replace the CA bundle used to verify the server.
+
+For example, for an index configured as ``private`` in ``.pypirc``:
+
+.. code-block:: bash
+
+   twine upload --repository private --cert /path/to/ca-bundle.pem \
+       --client-cert /path/to/client.pem dist/*
+
+Requests also honors ``REQUESTS_CA_BUNDLE`` and, as a fallback,
+``CURL_CA_BUNDLE``. These environment variables can override the CA bundle
+configured in Twine. If certificate verification fails unexpectedly, check
+these variables as well as the CA bundle path and its trusted certificates.
+Do not disable certificate verification to work around an untrusted server.
+
 Proxy Support
 ^^^^^^^^^^^^^
 
