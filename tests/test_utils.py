@@ -218,6 +218,33 @@ def test_get_repository_config_missing_repository(write_config_file):
 
 
 @pytest.mark.parametrize(
+    "repository_line",
+    [
+        # No repository key at all
+        "",
+        # Repository key present but empty
+        "repository =\n",
+    ],
+)
+def test_get_repository_config_missing_repository_url(
+    write_config_file, repository_line
+):
+    """Raise an exception when a repository section has no repository URL."""
+    config_file = write_config_file(f"""
+        [distutils]
+        index-servers = foo
+
+        [foo]
+        {repository_line}username = testuser
+        """)
+    with pytest.raises(
+        exceptions.InvalidConfiguration,
+        match="Missing 'repository' value in the 'foo' section",
+    ):
+        utils.get_repository_from_config(config_file, "foo")
+
+
+@pytest.mark.parametrize(
     "invalid_config",
     [
         # No surrounding [server] section

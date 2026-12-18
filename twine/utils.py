@@ -206,6 +206,13 @@ def get_repository_from_config(
             f"More info: https://packaging.python.org/specifications/pypirc/ "
         )
 
+    if not config.get("repository"):
+        raise exceptions.InvalidConfiguration(
+            f"Missing 'repository' value in the '{repository}' section "
+            f"of {config_file}.\n"
+            f"More info: https://packaging.python.org/specifications/pypirc/ "
+        )
+
     config["repository"] = normalize_repository_url(cast(str, config["repository"]))
     return config
 
