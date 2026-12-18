@@ -295,6 +295,7 @@ def test_get_userpass_value(cli_value, config, key, strategy, expected):
         ("MY_PASSWORD", None, {"MY_PASSWORD": "foo"}, "foo"),
         ("URL", "https://example.org", {}, "https://example.org"),
         ("URL", "https://example.org", {"URL": "https://pypi.org"}, "https://pypi.org"),
+        ("URL", "https://example.org", {"URL": ""}, "https://example.org"),
     ],
 )
 def test_default_to_environment_action(

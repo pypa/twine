@@ -1,0 +1,1 @@
+An empty ``TWINE_*`` environment variable, such as ``TWINE_REPOSITORY=``, is now treated as unset instead of overriding the default.

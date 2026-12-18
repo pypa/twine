@@ -386,7 +386,8 @@ class EnvironmentDefault(argparse.Action):
         default: Optional[str] = None,
         **kwargs: Any,
     ) -> None:
-        default = os.environ.get(env, default)
+        # An empty variable (as CI often exports) counts as unset
+        default = os.environ.get(env) or default
         self.env = env
         if default:
             required = False
