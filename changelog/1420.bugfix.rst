@@ -1,0 +1,2 @@
+Report a clear configuration error when a repository section in
+.pypirc is missing its repository URL, instead of crashing.
