@@ -1,0 +1,1 @@
+Documented API tokens and updated the upload quickstart to use ``__token__`` as the username.

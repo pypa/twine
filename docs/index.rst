@@ -78,7 +78,9 @@ Using Twine
 
       twine upload -r testpypi dist/*
 
-   Twine will prompt for your username and password.
+   Twine will prompt for your username and password. For PyPI and TestPyPI,
+   use ``__token__`` as the username and paste an API token as the password.
+   Tokens can be created in your account settings on `PyPI`_ or `Test PyPI`_.
 
 3. Upload to `PyPI`_:
 
@@ -87,6 +89,12 @@ Using Twine
       twine upload dist/*
 
 4. Done!
+
+.. note::
+
+   PyPI and TestPyPI no longer accept account passwords for uploads. Create an
+   API token for each index and use ``__token__`` as the username. See
+   `PyPI's API token documentation <pypi-token_>`_ for details.
 
 .. _entering-credentials:
 
@@ -214,6 +222,7 @@ See `Twine issue #338`_ for discussion and background.
 
 .. _`publishing`: https://packaging.python.org/tutorials/packaging-projects/
 .. _`PyPI`: https://pypi.org
+.. _`pypi-token`: https://pypi.org/help/#apitoken
 .. _`Test PyPI`: https://packaging.python.org/guides/using-testpypi/
 .. _`pypirc`: https://packaging.python.org/specifications/pypirc/
 .. _`Python Packaging User Guide`:
