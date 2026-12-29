@@ -217,6 +217,25 @@ def test_get_repository_config_missing_repository(write_config_file):
         utils.get_repository_from_config(config_file, "missing-repository")
 
 
+@pytest.mark.parametrize("repository_setting", ["", "repository ="])
+def test_get_repository_config_missing_url(write_config_file, repository_setting):
+    """Raise an exception when a configured repository has no URL."""
+    config_file = write_config_file(f"""
+        [distutils]
+        index-servers = custom
+
+        [custom]
+        username = testuser
+        {repository_setting}
+        """)
+
+    with pytest.raises(
+        exceptions.InvalidConfiguration,
+        match="Missing 'repository' URL in section 'custom'",
+    ):
+        utils.get_repository_from_config(config_file, "custom")
+
+
 @pytest.mark.parametrize(
     "invalid_config",
     [
