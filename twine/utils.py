@@ -234,14 +234,7 @@ def _config_from_repository_url(url: str) -> RepositoryConfig:
         config["repository"] = cast(
             str, rfc3986.urlparse(url).copy_with(userinfo=None).unsplit()
         )
-    configured_url = config.get("repository")
-    if not configured_url:
-        raise exceptions.InvalidConfiguration(
-            f"Missing 'repository' URL in section '{repository}' from {config_file}.\n"
-            f"More info: https://packaging.python.org/specifications/pypirc/ "
-        )
-
-    config["repository"] = normalize_repository_url(configured_url)
+    config["repository"] = normalize_repository_url(cast(str, config["repository"]))
     return config
 
 
