@@ -1,0 +1,1 @@
+Reject nonpositive upload attempt counts with a clear error.
