@@ -142,6 +142,9 @@ class Repository:
     def upload(
         self, package: package_file.PackageFile, max_redirects: int = 5
     ) -> requests.Response:
+        if max_redirects < 1:
+            raise ValueError("max_redirects must be positive")
+
         number_of_redirects = 0
         while number_of_redirects < max_redirects:
             resp = self._upload(package)

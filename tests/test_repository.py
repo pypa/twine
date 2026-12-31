@@ -269,6 +269,20 @@ def test_upload_retry(tmpdir, default_repo, caplog):
     ]
 
 
+@pytest.mark.parametrize("max_redirects", [0, -1])
+def test_upload_requires_positive_attempt_count(
+    default_repo, monkeypatch, max_redirects
+):
+    """Reject an invalid attempt count before making an upload request."""
+    upload = pretend.call_recorder(lambda package: None)
+    monkeypatch.setattr(default_repo, "_upload", upload)
+
+    with pytest.raises(ValueError, match="max_redirects must be positive"):
+        default_repo.upload(pretend.stub(), max_redirects)
+
+    assert not upload.calls
+
+
 @pytest.mark.parametrize(
     "package_meta,repository_url,release_urls",
     [
