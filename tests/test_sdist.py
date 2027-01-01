@@ -174,3 +174,18 @@ def test_multiple_top_level(archive_format, tmp_path):
 
 def test_py_version(example_sdist):
     assert example_sdist.py_version == "source"
+
+def test_targz_read_invalid_archive(tmp_path: pathlib.Path) -> None:
+    file_name = tmp_path / "test-1.0.tar.gz"
+    file_name.write_bytes(b"not a gzip file")
+
+    with pytest.raises(exceptions.InvalidDistribution, match="Invalid sdist archive"):
+        sdist.SDist(str(file_name)).read()
+
+
+def test_zip_read_invalid_archive(tmp_path: pathlib.Path) -> None:
+    file_name = tmp_path / "test-1.0.zip"
+    file_name.write_bytes(b"not a zip file")
+
+    with pytest.raises(exceptions.InvalidDistribution, match="Invalid sdist archive"):
+        sdist.SDist(str(file_name)).read()
