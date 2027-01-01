@@ -35,7 +35,13 @@ class SDist(distribution.Distribution):
 class TarGzSDist(SDist):
 
     def read(self) -> bytes:
-        with tarfile.open(self.filename, "r:gz") as sdist:
+        try:
+            archive = tarfile.open(self.filename, "r:gz")
+        except tarfile.TarError as err:
+            raise exceptions.InvalidDistribution(
+                f"Invalid sdist archive: {self.filename} ({err})"
+            ) from err
+        with archive as sdist:
             # The sdist must contain a single top-level directory...
             root = os.path.commonpath(sdist.getnames())
             if root in {".", "/", ""}:
@@ -64,7 +70,13 @@ class TarGzSDist(SDist):
 class ZipSDist(SDist):
 
     def read(self) -> bytes:
-        with zipfile.ZipFile(self.filename) as sdist:
+        try:
+            archive = zipfile.ZipFile(self.filename)
+        except zipfile.BadZipFile as err:
+            raise exceptions.InvalidDistribution(
+                f"Invalid sdist archive: {self.filename} ({err})"
+            ) from err
+        with archive as sdist:
             # The sdist must contain a single top-level directory...
             root = os.path.commonpath(sdist.namelist())
             if root in {".", "/", ""}:
