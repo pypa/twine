@@ -53,7 +53,12 @@ class Wheel(distribution.Distribution):
             raise exceptions.InvalidDistribution("No such file: %s" % fqn)
 
         if fqn.endswith(".whl"):
-            archive = zipfile.ZipFile(fqn)
+            try:
+                archive = zipfile.ZipFile(fqn)
+            except zipfile.BadZipFile as err:
+                raise exceptions.InvalidDistribution(
+                    f"Invalid wheel archive: {fqn} ({err})"
+                ) from err
             names = archive.namelist()
 
             def read_file(name: str) -> bytes:
