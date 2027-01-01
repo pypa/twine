@@ -152,6 +152,7 @@ def devpi_server(request, port_getter, watcher_getter, tmp_path_factory):
         return run(["devpi", "--clientdir", server_dir / "client", *cmd])
 
     devpi_run(["use", url + "root/pypi/"])
+    devpi_run(["login", "root", "--password", password])
     devpi_run(["user", "--create", username, f"password={password}"])
     devpi_run(["login", username, "--password", password])
     devpi_run(["index", "-c", "dev"])
