@@ -94,3 +94,12 @@ def test_read_wheel_empty_metadata(tmpdir):
         ),
     ):
         wheel.Wheel(whl_file).read()
+
+def test_read_invalid_archive(tmp_path: pathlib.Path) -> None:
+    file_name = tmp_path / "test-1.0-py3-none-any.whl"
+    file_name.write_bytes(b"not a zip file")
+
+    with pytest.raises(
+        exceptions.InvalidDistribution, match="Invalid wheel archive"
+    ):
+        wheel.Wheel(str(file_name)).read()
